@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Voice Notepad — Dictation</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <!-- Start Screen -->
+  <div id="startScreen" class="start-screen">
+    <div class="brand">
+      <span class="mic-emoji">🎤</span>
+      <h1>Voice Notepad</h1>
+    </div>
+    <p class="hint">Click Start and allow microphone access in Chrome/Edge</p>
+    <button id="startBtn" class="big-btn">Start</button>
+  </div>
+
+  <!-- Main editor -->
+  <div id="app" class="app hidden" aria-hidden="true">
+    <div class="editor-shell">
+      <div class="toolbar">
+        <button id="micBtn" class="tool mic" title="Start / Stop (Space)"><span>🎙</span></button>
+        <button id="copyBtn" class="tool">COPY</button>
+        <button id="saveBtn" class="tool">SAVE</button>
+        <button id="publishBtn" class="tool">PUBLISH</button>
+        <button id="tweetBtn" class="tool">TWEET</button>
+        <button id="playBtn" class="tool">PLAY</button>
+        <button id="emailBtn" class="tool">EMAIL</button>
+        <button id="printBtn" class="tool">PRINT</button>
+        <button id="clearBtn" class="tool">CLEAR</button>
+        <div class="spacer"></div>
+        <div id="status" class="status">idle</div>
+      </div>
+
+      <!-- Notepad area -->
+      <div class="notepad">
+        <textarea id="noteArea" placeholder="Start speaking — your words will appear here..."></textarea>
+      </div>
+    </div>
+  </div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
